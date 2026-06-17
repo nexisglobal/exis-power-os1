@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nexis-power-os
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+    # Free plan has no persistent disk — server/src/data/projects.json resets
+    # on every redeploy/restart. Uncomment below (requires a paid plan) to
+    # persist saved projects across deploys:
+    # disks:
+    #   - name: nexis-data
+    #     mountPath: /opt/render/project/src/server/src/data
+    #     sizeGB: 1
